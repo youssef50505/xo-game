@@ -1,0 +1,10 @@
+{
+  "name": "xo-game",
+  "version": "1.0.0",
+  "description": "Accessible Tic Tac Toe with an unbeatable computer opponent, in English and Arabic.",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "test": "node --test test/game.test.js", "start": "npx --yes serve ." },
+  "repository": { "type": "git", "url": "git+https://github.com/youssef50505/xo-game.git" },
+  "engines": { "node": ">=18" }
+}

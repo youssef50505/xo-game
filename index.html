@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XO - Tic Tac Toe</title>
+  <meta name="description" content="A clean, accessible Tic Tac Toe game with an unbeatable computer opponent. English and Arabic.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1 data-i18n="title">XO</h1>
+      <div class="tools">
+        <button id="lang" class="chip" type="button" aria-label="Language">AR</button>
+        <button id="theme" class="chip" type="button" data-i18n="themeBtn">Theme</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Game settings">
+      <div class="seg" role="radiogroup" aria-labelledby="modeLabel">
+        <span id="modeLabel" class="lbl" data-i18n="mode">Mode</span>
+        <button class="opt" role="radio" data-mode="cpu" type="button" data-i18n="vsCpu">Vs Computer</button>
+        <button class="opt" role="radio" data-mode="pvp" type="button" data-i18n="vsPlayer">Two Players</button>
+      </div>
+      <div class="seg" id="levelSeg" role="radiogroup" aria-labelledby="levelLabel">
+        <span id="levelLabel" class="lbl" data-i18n="level">Level</span>
+        <button class="opt" role="radio" data-level="easy" type="button" data-i18n="easy">Easy</button>
+        <button class="opt" role="radio" data-level="medium" type="button" data-i18n="medium">Medium</button>
+        <button class="opt" role="radio" data-level="hard" type="button" data-i18n="hard">Hard</button>
+      </div>
+    </section>
+
+    <section class="score" aria-label="Score">
+      <div class="card" id="scoreX"><span class="who">X</span><strong id="sx">0</strong></div>
+      <div class="card" id="scoreD"><span class="who" data-i18n="draws">Draws</span><strong id="sd">0</strong></div>
+      <div class="card" id="scoreO"><span class="who">O</span><strong id="so">0</strong></div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div id="board" class="board" role="grid" aria-label="Board"></div>
+
+    <div class="actions">
+      <button id="again" class="primary" type="button" data-i18n="again">New round</button>
+      <button id="reset" class="ghost" type="button" data-i18n="reset">Reset score</button>
+    </div>
+  </main>
+  <footer class="foot"><a href="https://github.com/youssef50505/xo-game">Source on GitHub</a></footer>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
