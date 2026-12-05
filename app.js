@@ -25,7 +25,7 @@
     board: G.emptyBoard(), turn: "X", over: false, locked: false, startsFirst: "X",
     score: { X: 0, O: 0, D: 0 }
   };
-  var human = "X", cpu = "O";
+  var human = "X", cpu = "O", cpuTimer = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var boardEl = $("board"), statusEl = $("status"), cells = [];
@@ -77,8 +77,10 @@
   function maybeCpu() {
     if (state.mode !== "cpu" || state.over || state.turn !== cpu) return;
     state.locked = true; render();
-    setTimeout(function () {
+    clearTimeout(cpuTimer);
+    cpuTimer = setTimeout(function () {
       state.locked = false;
+      if (state.over || state.turn !== cpu) { render(); return; }
       play(G.bestMove(state.board, cpu, state.level));
     }, 380);
   }
@@ -90,6 +92,7 @@
   }
 
   function newRound() {
+    clearTimeout(cpuTimer);
     state.board = G.emptyBoard(); state.over = false; state.locked = false;
     state.startsFirst = G.other(state.startsFirst); state.turn = state.startsFirst;
     render(); maybeCpu();

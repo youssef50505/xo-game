@@ -12,7 +12,7 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif;
   display: flex; flex-direction: column; align-items: center;
 }
-.app { width: min(440px, 100% - 32px); padding: 24px 0 8px; }
+.app { width: min(440px, 100% - 32px); padding: 16px 0 4px; flex: 1; }
 .top { display: flex; justify-content: space-between; align-items: center; }
 h1 { margin: 0; font-size: 1.6rem; letter-spacing: .04em; }
 .tools { display: flex; gap: 8px; }
@@ -36,7 +36,7 @@ h1 { margin: 0; font-size: 1.6rem; letter-spacing: .04em; }
 .card strong { font-size: 1.5rem; }
 #scoreX .who { color: var(--x); font-weight: 700; } #scoreO .who { color: var(--o); font-weight: 700; }
 .status { text-align: center; min-height: 1.6em; margin: 16px 0 10px; font-weight: 600; }
-.board { width: min(100%, 46vh); min-width: 260px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; direction: ltr; }
+.board { width: min(100%, 40vh); min-width: 260px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; direction: ltr; }
 .cell {
   aspect-ratio: 1; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
   font: 700 clamp(2.4rem, 12vw, 3.6rem)/1 system-ui, sans-serif; cursor: pointer; color: var(--text);
@@ -48,8 +48,8 @@ h1 { margin: 0; font-size: 1.6rem; letter-spacing: .04em; }
 .cell.win { background: var(--win); border-color: #2e9d62; }
 .cell.pop { animation: pop .18s ease-out; }
 @keyframes pop { from { transform: scale(.7); opacity: .3; } to { transform: scale(1); opacity: 1; } }
-.actions { display: flex; gap: 10px; justify-content: center; margin: 20px 0; }
+.actions { display: flex; gap: 10px; justify-content: center; margin: 16px 0 8px; }
 .primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 :root[data-theme="dark"] .primary { color: #0e1424; }
-.foot { padding: 12px; font-size: .85rem; } .foot a { color: var(--muted); }
+.foot { padding: 6px 12px 10px; font-size: .85rem; } .foot a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
