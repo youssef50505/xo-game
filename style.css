@@ -22,7 +22,7 @@ h1 { margin: 0; font-size: 1.6rem; letter-spacing: .04em; }
 }
 .chip:hover, .opt:hover, .ghost:hover { border-color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.controls { display: grid; gap: 10px; margin: 18px 0; }
+.controls { display: grid; gap: 10px; margin: 14px 0; }
 .seg { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .lbl { color: var(--muted); font-size: .85rem; min-width: 52px; }
 .opt[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -36,7 +36,7 @@ h1 { margin: 0; font-size: 1.6rem; letter-spacing: .04em; }
 .card strong { font-size: 1.5rem; }
 #scoreX .who { color: var(--x); font-weight: 700; } #scoreO .who { color: var(--o); font-weight: 700; }
 .status { text-align: center; min-height: 1.6em; margin: 16px 0 10px; font-weight: 600; }
-.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; direction: ltr; }
+.board { width: min(100%, 46vh); min-width: 260px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; direction: ltr; }
 .cell {
   aspect-ratio: 1; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
   font: 700 clamp(2.4rem, 12vw, 3.6rem)/1 system-ui, sans-serif; cursor: pointer; color: var(--text);
