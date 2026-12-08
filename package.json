@@ -1,6 +1,7 @@
 {
   "name": "xo-game",
   "version": "1.0.0",
+  "author": "Youssef Hassan (https://github.com/youssef50505)",
   "description": "Accessible Tic Tac Toe with an unbeatable computer opponent, in English and Arabic.",
   "license": "MIT",
   "private": true,
