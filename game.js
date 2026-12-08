@@ -11,6 +11,8 @@
     [0, 4, 8], [2, 4, 6]
   ];
 
+  var LEVELS = ["easy", "medium", "hard"];
+
   function emptyBoard() {
     return [null, null, null, null, null, null, null, null, null];
   }
@@ -26,7 +28,8 @@
   }
 
   function isFull(board) {
-    return board.every(function (c) { return c !== null; });
+    for (var i = 0; i < 9; i++) if (board[i] === null) return false;
+    return true;
   }
 
   function availableMoves(board) {
@@ -37,9 +40,19 @@
 
   function other(p) { return p === "X" ? "O" : "X"; }
 
+  function isPlayer(p) { return p === "X" || p === "O"; }
+
+  /** True when `index` is a free cell on a board that still has no winner. */
+  function isLegalMove(board, index) {
+    if (typeof index !== "number" || !isFinite(index) || Math.floor(index) !== index) return false;
+    if (index < 0 || index > 8) return false;
+    if (board[index] !== null) return false;
+    return getWinner(board) === null;
+  }
+
   /** Returns a new board with the move applied, or null if the move is illegal. */
   function applyMove(board, index, player) {
-    if (index < 0 || index > 8 || board[index] !== null || getWinner(board)) return null;
+    if (!isPlayer(player) || !isLegalMove(board, index)) return null;
     var next = board.slice();
     next[index] = player;
     return next;
@@ -77,13 +90,21 @@
   /**
    * Picks a move for `player`.
    * level: "easy" (random), "medium" (blocks and wins, else random), "hard" (perfect play).
-   * rng is injectable for tests.
+   * An unknown level is treated as "medium" so a bad setting never crashes the game.
+   * rng is injectable for tests; its result is clamped so a value of exactly 1 cannot
+   * index past the end of the move list.
    */
   function bestMove(board, player, level, rng) {
     rng = rng || Math.random;
     var moves = availableMoves(board);
     if (!moves.length) return -1;
-    var pick = function (arr) { return arr[Math.floor(rng() * arr.length)]; };
+    var pick = function (arr) {
+      var r = Number(rng());
+      if (!(r >= 0)) r = 0;
+      if (r >= 1) r = 0.999999999;
+      return arr[Math.floor(r * arr.length)];
+    };
+    if (level !== "easy" && level !== "hard") level = "medium";
     if (level === "easy") return pick(moves);
     if (level === "medium") {
       var copy = board.slice();
@@ -113,7 +134,8 @@
   }
 
   return {
-    LINES: LINES, emptyBoard: emptyBoard, getWinner: getWinner, isFull: isFull,
-    availableMoves: availableMoves, applyMove: applyMove, bestMove: bestMove, other: other
+    LINES: LINES, LEVELS: LEVELS, emptyBoard: emptyBoard, getWinner: getWinner, isFull: isFull,
+    availableMoves: availableMoves, isLegalMove: isLegalMove, isPlayer: isPlayer,
+    applyMove: applyMove, bestMove: bestMove, other: other
   };
 });

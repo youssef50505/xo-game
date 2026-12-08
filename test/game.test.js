@@ -59,3 +59,71 @@ test("easy AI always returns a legal move", () => {
   const board = b("XO.XO....");
   for (let i = 0; i < 50; i++) assert.ok(G.availableMoves(board).includes(G.bestMove(board, "X", "easy")));
 });
+
+test("applyMove rejects a bad player, a float and a non-number index", () => {
+  const board = G.emptyBoard();
+  assert.strictEqual(G.applyMove(board, 0, "Y"), null);
+  assert.strictEqual(G.applyMove(board, 0, undefined), null);
+  assert.strictEqual(G.applyMove(board, 1.5, "X"), null);
+  assert.strictEqual(G.applyMove(board, NaN, "X"), null);
+  assert.strictEqual(G.applyMove(board, "2", "X"), null);
+  assert.strictEqual(G.applyMove(board, -1, "X"), null);
+  assert.strictEqual(G.isLegalMove(board, 4), true);
+  assert.strictEqual(G.isLegalMove(board, 4.5), false);
+});
+
+test("isFull is false with one empty cell left", () => {
+  assert.strictEqual(G.isFull(b("XOXXOOOXX")), true);
+  assert.strictEqual(G.isFull(b("XOXXOOOX.")), false);
+  assert.strictEqual(G.isFull(G.emptyBoard()), false);
+});
+
+test("bestMove returns -1 on a full board", () => {
+  assert.strictEqual(G.bestMove(b("XOXXOOOXX"), "X", "hard"), -1);
+});
+
+test("bestMove never indexes past the move list when rng returns 1", () => {
+  const board = b("X........");
+  const move = G.bestMove(board, "O", "easy", () => 1);
+  assert.ok(G.availableMoves(board).includes(move), "expected a legal move, got " + move);
+});
+
+test("an unknown level falls back to medium instead of crashing", () => {
+  const board = b("OO.XX....");
+  assert.strictEqual(G.bestMove(board, "O", "impossible"), 2);
+});
+
+test("medium AI plays a random legal move when there is nothing to win or block", () => {
+  const board = b("X........");
+  const move = G.bestMove(board, "O", "medium", () => 0);
+  assert.ok(G.availableMoves(board).includes(move));
+});
+
+test("hard AI does not mutate the board it is given", () => {
+  const board = b("X...O....");
+  const copy = board.slice();
+  G.bestMove(board, "X", "hard");
+  assert.deepStrictEqual(board, copy);
+});
+
+test("getWinner ignores empty cells that line up", () => {
+  assert.strictEqual(G.getWinner(b("...X.....")), null);
+  assert.deepStrictEqual(G.getWinner(b("X..X..X..")), { winner: "X", line: [0, 3, 6] });
+});
+
+test("other() flips the player and LEVELS lists the three difficulties", () => {
+  assert.strictEqual(G.other("X"), "O");
+  assert.strictEqual(G.other("O"), "X");
+  assert.deepStrictEqual(G.LEVELS, ["easy", "medium", "hard"]);
+});
+
+test("a full game of hard vs hard always ends in a draw", () => {
+  let board = G.emptyBoard();
+  let turn = "X";
+  while (!G.getWinner(board) && !G.isFull(board)) {
+    board = G.applyMove(board, G.bestMove(board, turn, "hard"), turn);
+    turn = G.other(turn);
+  }
+  assert.strictEqual(G.getWinner(board), null);
+  assert.strictEqual(G.isFull(board), true);
+});

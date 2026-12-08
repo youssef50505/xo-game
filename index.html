@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>XO - Tic Tac Toe</title>
   <meta name="description" content="A clean, accessible Tic Tac Toe game with an unbeatable computer opponent. English and Arabic.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1424" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,22 +16,22 @@
     <header class="top">
       <h1 data-i18n="title">XO</h1>
       <div class="tools">
-        <button id="lang" class="chip" type="button" aria-label="Language">AR</button>
+        <button id="lang" class="chip" type="button" aria-label="Switch to Arabic">AR</button>
         <button id="theme" class="chip" type="button" data-i18n="themeBtn">Theme</button>
       </div>
     </header>
 
     <section class="controls" aria-label="Game settings">
-      <div class="seg" role="radiogroup" aria-labelledby="modeLabel">
+      <div class="seg" id="modeSeg" role="radiogroup" aria-labelledby="modeLabel">
         <span id="modeLabel" class="lbl" data-i18n="mode">Mode</span>
-        <button class="opt" role="radio" data-mode="cpu" type="button" data-i18n="vsCpu">Vs Computer</button>
-        <button class="opt" role="radio" data-mode="pvp" type="button" data-i18n="vsPlayer">Two Players</button>
+        <button class="opt" role="radio" aria-checked="true" data-mode="cpu" type="button" data-i18n="vsCpu">Vs Computer</button>
+        <button class="opt" role="radio" aria-checked="false" data-mode="pvp" type="button" data-i18n="vsPlayer">Two Players</button>
       </div>
       <div class="seg" id="levelSeg" role="radiogroup" aria-labelledby="levelLabel">
         <span id="levelLabel" class="lbl" data-i18n="level">Level</span>
-        <button class="opt" role="radio" data-level="easy" type="button" data-i18n="easy">Easy</button>
-        <button class="opt" role="radio" data-level="medium" type="button" data-i18n="medium">Medium</button>
-        <button class="opt" role="radio" data-level="hard" type="button" data-i18n="hard">Hard</button>
+        <button class="opt" role="radio" aria-checked="false" data-level="easy" type="button" data-i18n="easy">Easy</button>
+        <button class="opt" role="radio" aria-checked="false" data-level="medium" type="button" data-i18n="medium">Medium</button>
+        <button class="opt" role="radio" aria-checked="true" data-level="hard" type="button" data-i18n="hard">Hard</button>
       </div>
     </section>
 
@@ -40,13 +43,14 @@
 
     <p id="status" class="status" role="status" aria-live="polite"></p>
 
-    <div id="board" class="board" role="grid" aria-label="Board"></div>
+    <div id="board" class="board" role="group" aria-label="Board"></div>
 
     <div class="actions">
       <button id="again" class="primary" type="button" data-i18n="again">New round</button>
       <button id="reset" class="ghost" type="button" data-i18n="reset">Reset score</button>
     </div>
   </main>
+  <noscript><p class="status">This game needs JavaScript.</p></noscript>
   <footer class="foot"><a href="https://github.com/youssef50505/xo-game">Source on GitHub</a></footer>
   <script src="game.js"></script>
   <script src="app.js"></script>
