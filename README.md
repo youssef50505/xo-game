@@ -7,6 +7,16 @@ A clean Tic Tac Toe game that runs in the browser. No build step, no dependencie
 
 **Play it:** https://youssef50505.github.io/xo-game/
 
+## Screenshots
+
+A round against the computer on the hard level:
+
+![A round against the computer on the hard level](docs/screenshots/game.png)
+
+The same board in Arabic, right to left:
+
+![The board in Arabic, right to left](docs/screenshots/arabic.png)
+
 ## Features
 
 - Play against the computer (Easy, Medium, Hard) or with two players on one device.
@@ -34,6 +44,7 @@ npm test         # Node 18+
 | `index.html`, `style.css` | Page and styles. |
 | `test/game.test.js` | Unit tests using `node:test`. |
 | `.github/workflows/ci.yml` | Runs the tests on every push and pull request. |
+| `docs/screenshots/` | Screenshots used by this README. |
 
 ## Contributing
 
